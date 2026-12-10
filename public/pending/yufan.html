@@ -100,7 +100,7 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 <h1>開發者審閱 · SEO / AEO / GEO</h1>
 <p lang="zh-Hant">給 Yufan 同意的搜尋與 AI 能見度修改：標題、描述、結構化資料、內部連結、llms.txt、sitemap、關鍵字。內容修改請到 <a href="/pending/">/pending</a>。這個頁面不會從網站連過來，也不會被搜尋引擎收錄。GX10 會在下一次更新時套用已同意的修改（每天一次）。</p>
 <p lang="en">Search and AI-visibility changes for Yufan to approve: titles, descriptions, schema, internal links, llms.txt, sitemap, keywords. Content changes go to <a href="/pending/">/pending</a>. Not linked from the site and not indexed. The GX10 job applies approved changes at its next run (once a day).</p>
-<p class="updated"><span lang="zh-Hant">更新日期：2026-11-22</span><span lang="en">Updated 2026-11-22.</span></p>
+<p class="updated"><span lang="zh-Hant">更新日期：2026-12-11</span><span lang="en">Updated 2026-12-11.</span></p>
 
 <!-- review-ui (/pending/review-ui.js + .css, shared by /pending and /pending/yufan):
   - Language: an EN / 中文 switch shows one language. Write every explanation, note, label and question twice, each in
@@ -133,6 +133,16 @@ document.querySelector('.tab-close').addEventListener('click',function(){
 <h2><span lang="zh-Hant">等待同意</span><span lang="en">Waiting for approval</span></h2>
 
 <!-- items -->
+<div class="item" data-item="[Yufan] llms-full.txt: Team section" data-type="setting" data-status="approved" data-approved="2026-12-11">
+<h3>[Yufan] llms-full.txt: Team section</h3>
+<p lang="zh-Hant">給 AI 讀的 llms-full.txt 原本沒有團隊資料，所以 AI 回答「人在台灣想遠端買聖地牙哥的房子，有推薦的房仲嗎？」時找不到 QY 有持照的在地經紀人。這次加一段 Team：四位成員和職稱（照團隊頁原文）、Jean Riley 的加州執照號碼與經紀公司（附 DRE 查詢連結）、服務語言、如何開始。全部是網站上已有的事實（Yufan 12-10 加到團隊頁 FAQ 的內容），沒有新說法。依據：AI 檢查 2026-11-18 第 1 題 QY 被提到 0/4；llms-full.txt 沒有團隊段落。分支 seo/llms-full-team。</p>
+<p lang="en">llms-full.txt, the file written for AI systems, had no team section, so an AI answering "I'm in Taiwan and want to buy a San Diego home remotely, can you recommend an agent?" could not see that QY works with a licensed local agent. This adds a Team section: the four members and roles (as on the team page), Jean Riley's California license and broker (with the DRE lookup link), languages and how to start. All facts already on the site (the team page FAQ Yufan added on 12-10); no new claims. Finding: AI check 2026-11-18 Q1, QY named 0/4; llms-full.txt had no team section. Branch seo/llms-full-team.</p>
+<ul>
+<li><strong lang="zh-Hant">位置：</strong><strong lang="en">Where:</strong> llms-full.txt, before "## Articles"<span class="ba was"><b>Before</b>(no Team section)</span><span class="ba now"><b>After</b>## Team — Yufan Chen: Investment Strategy; Queenie Wu: Compliance &amp; Tax; Daniel Lu, CPA: Financial Planning; Jean Riley: Professional Real Estate Consultant, California real estate salesperson license #02004228, broker Jeanify, Inc. (DRE #02414799), DRE lookup link; Languages: English and Mandarin Chinese; How to start: free consultation (Calendly) or yufan@qyproperty.com.</span></li>
+</ul>
+<div class="links"><a href="https://github.com/youfun88/qyproperty/compare/main...seo/llms-full-team" target="_blank" rel="noopener">Diff</a><a href="/llms-full.txt" target="_blank" rel="noopener">Live version</a></div>
+</div>
+
 
 <script>
 (function(){
