@@ -1,5 +1,5 @@
 import PageShell from "@/components/PageShell";
-import JsonLd, { organizationLd, websiteLd } from "@/components/JsonLd";
+import JsonLd, { faqLd, organizationLd, websiteLd } from "@/components/JsonLd";
 import Hero from "@/components/Hero";
 import TrustPillars from "@/components/TrustPillars";
 import Services from "@/components/Services";
@@ -18,6 +18,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
     <>
       <JsonLd data={organizationLd(lang)} />
       <JsonLd data={websiteLd(lang)} />
+      <JsonLd data={faqLd(lang)} />
       <PageShell lang={lang} page="home">
         <Hero lang={lang} />
         <TrustPillars lang={lang} />

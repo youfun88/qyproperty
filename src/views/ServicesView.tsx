@@ -5,6 +5,8 @@ import TrustPillars from "@/components/TrustPillars";
 import Process from "@/components/Process";
 import PricingTiers from "@/components/PricingTiers";
 import FinalCTA from "@/components/FinalCTA";
+import { PageFAQ } from "@/components/FAQ";
+import { servicesFaqs } from "@/content/pageFaqs";
 import { href, type Lang } from "@/lib/site";
 
 export default function ServicesView({ lang }: { lang: Lang }) {
@@ -40,6 +42,7 @@ export default function ServicesView({ lang }: { lang: Lang }) {
         </div>
       </section>
       <PricingTiers lang={lang} title={zh ? "哪一種方案適合您？" : "Which investment tier fits you?"} />
+      <PageFAQ lang={lang} items={servicesFaqs} />
       <FinalCTA lang={lang} />
     </PageShell>
   );

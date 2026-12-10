@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export type Lang = "en" | "zh";
 
 export const SITE_URL = "https://qyproperty.com";
-export const CALENDLY_URL = "https://calendly.com/yufansapp/30min";
+export const CALENDLY_URL = "https://calendly.com/yufansapp/20min";
 export const OG_IMAGE = `${SITE_URL}/img/og-qyproperty.jpg`;
 
 export type PageKey =

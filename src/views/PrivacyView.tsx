@@ -1,4 +1,6 @@
 import PageShell, { PageHero } from "@/components/PageShell";
+import { PageFAQ } from "@/components/FAQ";
+import { privacyFaqs } from "@/content/pageFaqs";
 import type { Lang } from "@/lib/site";
 
 const LAST_UPDATED = { en: "May 31, 2026", zh: "2026 年 5 月 31 日" };
@@ -290,6 +292,7 @@ export default function PrivacyView({ lang }: { lang: Lang }) {
       <div className="bg-white py-20 px-6 md:px-16">
         <div className="max-w-3xl mx-auto">{zh ? <PrivacyZh /> : <PrivacyEn />}</div>
       </div>
+      <PageFAQ lang={lang} items={privacyFaqs} />
     </PageShell>
   );
 }

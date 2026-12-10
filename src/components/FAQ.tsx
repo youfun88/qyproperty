@@ -1,5 +1,7 @@
 import Icon from "@/components/Icon";
 import { faqs } from "@/content/faq";
+import type { PageFaq } from "@/content/pageFaqs";
+import JsonLd, { faqListLd } from "@/components/JsonLd";
 import { href, type Lang } from "@/lib/site";
 
 /**
@@ -65,6 +67,30 @@ export function FAQList({ lang = "en" }: { lang?: Lang }) {
               </p>
             )}
             <p className="text-on-surface-variant leading-relaxed mt-4">{zh ? faq.aZh : faq.a}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Short FAQ for a sub-page (services, team, privacy): each question is an H2
+ * with its answer shown, plus the matching FAQPage JSON-LD.
+ */
+export function PageFAQ({ lang = "en", items }: { lang?: Lang; items: PageFaq[] }) {
+  const zh = lang === "zh";
+  return (
+    <section className="py-20 px-6 md:px-16 bg-surface">
+      <JsonLd data={faqListLd(lang, items)} />
+      <div className="max-w-3xl mx-auto space-y-6">
+        <p className="text-center text-sm font-bold text-secondary uppercase tracking-wider">
+          {zh ? "常見問題" : "Common questions"}
+        </p>
+        {items.map((f) => (
+          <article key={f.q} className="bg-surface-container-low rounded-xl p-6 md:p-8">
+            <h2 className="text-xl font-bold text-primary">{zh ? f.qZh : f.q}</h2>
+            <p className="text-on-surface-variant leading-relaxed mt-4">{zh ? f.aZh : f.a}</p>
           </article>
         ))}
       </div>

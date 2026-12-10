@@ -2,6 +2,8 @@ import PageShell, { PageHero } from "@/components/PageShell";
 import Team from "@/components/Team";
 import JsonLd, { teamLd } from "@/components/JsonLd";
 import FinalCTA from "@/components/FinalCTA";
+import { PageFAQ } from "@/components/FAQ";
+import { teamFaqs } from "@/content/pageFaqs";
 import type { Lang } from "@/lib/site";
 
 export default function TeamView({ lang }: { lang: Lang }) {
@@ -20,6 +22,7 @@ export default function TeamView({ lang }: { lang: Lang }) {
         }
       />
       <Team lang={lang} title={zh ? "誰會協助您完成投資？" : "Who will guide your investment?"} />
+      <PageFAQ lang={lang} items={teamFaqs} />
       <FinalCTA lang={lang} />
     </PageShell>
   );

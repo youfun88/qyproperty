@@ -1,5 +1,6 @@
 import { SITE_URL, absUrl, type Lang } from "@/lib/site";
 import { faqs } from "@/content/faq";
+import type { PageFaq } from "@/content/pageFaqs";
 
 /** Renders one JSON-LD block. */
 export default function JsonLd({ data }: { data: object }) {
@@ -64,18 +65,23 @@ export function websiteLd(lang: Lang) {
   };
 }
 
-/** FAQPage, only on the /faq/ pages where every Q&A below is shown in full. */
-export function faqLd(lang: Lang) {
+/** FAQPage for a list of Q&As that are all shown on the same page. */
+export function faqListLd(lang: Lang, list: PageFaq[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     inLanguage: lang === "zh" ? "zh-Hant" : "en",
-    mainEntity: faqs.map((f) => ({
+    mainEntity: list.map((f) => ({
       "@type": "Question",
       name: lang === "zh" ? f.qZh : f.q,
       acceptedAnswer: { "@type": "Answer", text: lang === "zh" ? f.aZh : f.a },
     })),
   };
+}
+
+/** FAQPage for the six site FAQs: on /faq/ (full list) and home (accordion, answers in the HTML). */
+export function faqLd(lang: Lang) {
+  return faqListLd(lang, faqs);
 }
 
 /** Service description for the /services/ pages, built from the services shown there. */
